@@ -17,6 +17,7 @@ pipeline {
 
                         hook = registerWebhook(token: 'test-webhook', authToken: SECRET)
                         callbackURL = hook.url
+                        // Copy this URL from the log to test with an authenticated POST.
                         sh "echo ${callbackURL}"
 
 

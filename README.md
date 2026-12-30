@@ -22,8 +22,10 @@ Using this plugin will usually require 3 steps:
 2. Start a long running task while providing the webhook url for callback
 3. Wait for the webhook to be executed
 
-For example, the following pipeline script writes out the webhook url to the log
-and waits for a user to call it:
+In this example, `echo` prints the callback URL to the build log so you can
+copy it and test the webhook manually. It does not send a request.
+`waitForWebhook` pauses the pipeline until you or an external system send
+a POST request to that URL.
 
 ```groovy
 hook = registerWebhook()
@@ -40,8 +42,12 @@ When this job is executed, something like the following log is printed:
 Waiting for POST to http://localhost:8080/webhook-step/bef13807-a161-4193-ab95-6cb974afc71d
 ```
 
-To continue the pipeline, we can post to this url. To do this with curl, execute
-`curl -X POST -d 'OK' http://localhost:8080/webhook-step/bef13807-a161-4193-ab95-6cb974afc71d`.
+To resume the pipeline, run the following command in a terminal, replacing
+the example URL with the one from your build log:
+
+```sh
+curl -X POST -d 'OK' http://localhost:8080/webhook-step/bef13807-a161-4193-ab95-6cb974afc71d
+```
 
 The blocking `waitForWebhook` call will then complete.
 The returned data is the posted JSON payload.
